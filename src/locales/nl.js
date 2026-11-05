@@ -20,7 +20,7 @@ export default {
     "Toezicht op wet- en regelgeving",
     "Inzichten in maatschappelijke impact",
   ],
-  myOrchestra: "Mijn Orchestra",
+  myOrchestra: "MyOrchestra",
   myOrchestraDesc:
     "Toegang tot uw persoonlijke portal met rapportages en inzichten.",
   myOrchestraFeatures: [

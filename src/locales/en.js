@@ -20,7 +20,7 @@ export default {
     "Regulatory & legal compliance monitoring",
     "Impact measurement insights",
   ],
-  myOrchestra: "My Orchestra",
+  myOrchestra: "MyOrchestra",
   myOrchestraDesc:
     "Access your personal portal with reports and insights.",
   myOrchestraFeatures: [
