@@ -4,6 +4,7 @@ import { useLanguage } from "./context/LanguageContext";
 import LanguageToggle from "./components/LanguageToggle";
 import AnimatedSection from "./components/AnimatedSection";
 import PortalSection from "./components/PortalSection";
+import { getLegalGroups } from "./data/legalDocuments";
 
 const LINKS = {
   privateOffice: "https://www.orchestra-privateoffice.com/",
@@ -12,7 +13,8 @@ const LINKS = {
 };
 
 export default function App() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const legalGroups = getLegalGroups(language);
 
   return (
     <div
@@ -116,8 +118,42 @@ export default function App() {
         className="relative z-10 backdrop-blur-sm border-t border-navy-900/6 py-6"
         style={{ backgroundColor: "rgba(248, 249, 251, 0.85)" }}
       >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 text-center text-xs text-warm-gray-400 tracking-wide">
-          <p>{t("copyright")}</p>
+        <div className="max-w-5xl mx-auto px-6 sm:px-10">
+          <nav aria-label={t("legal")} className="pb-6 mb-6 border-b border-navy-900/6">
+            <h2 className="text-xs font-semibold tracking-wider uppercase text-gold-600 mb-4">
+              {t("legal")}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
+              {legalGroups.map((group, i) => (
+                <div key={group.title ?? i}>
+                  {group.title ? (
+                    <p className="text-xs font-semibold text-navy-900 mb-2.5">
+                      {group.title}
+                    </p>
+                  ) : (
+                    <p aria-hidden="true" className="hidden sm:block text-xs mb-2.5">&nbsp;</p>
+                  )}
+                  <ul className="space-y-1.5">
+                    {group.links.map((link) => (
+                      <li key={link.src}>
+                        <a
+                          href={link.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs text-warm-gray-500 hover:text-navy-900 transition-colors duration-200"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </nav>
+          <p className="text-center text-xs text-warm-gray-400 tracking-wide">
+            {t("copyright")}
+          </p>
         </div>
       </footer>
     </div>

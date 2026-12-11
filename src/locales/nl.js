@@ -34,5 +34,6 @@ export default {
   portalSubheading: "Kies een van de onderstaande portals om te beginnen.",
   visitSite: "Bezoek website",
   openPortal: "Open portal",
+  legal: "Juridisch",
   copyright: `© ${new Date().getFullYear()} Orchestra B.V. Alle rechten voorbehouden.`,
 };
