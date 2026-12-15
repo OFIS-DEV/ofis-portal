@@ -54,9 +54,9 @@ export default function App() {
           >
             <div className="w-8 h-0.5 bg-gold-600" />
             <img
-              src="/images/Orchestra-Logo.png"
-              alt="Orchestra"
-              className="h-6"
+              src="/images/orchestra-logo-midnight.svg"
+              alt="Orchestra private office, charity office"
+              className="h-12 xl:h-14 w-auto shrink-0"
             />
           </motion.div>
           <LanguageToggle />
